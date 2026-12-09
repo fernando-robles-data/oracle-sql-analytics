@@ -1,7 +1,7 @@
 
--- Project: Oracle SQL Analytics & Data Quality
--- Purpose: Create the sales analysis data model.
--- Database: Oracle Database
+-- Proyecto: Analítica SQL en Oracle y Calidad de Datos
+-- Objetivo: Crear el modelo de datos para el análisis de ventas.
+-- Base de datos: Oracle Database
 
 CREATE TABLE customers (
     customer_id   NUMBER(10)     NOT NULL,
