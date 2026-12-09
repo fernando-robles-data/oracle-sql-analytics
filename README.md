@@ -1,29 +1,29 @@
-# Oracle SQL Analytics & Data Quality
+# Analítica SQL en Oracle y Calidad de Datos
 
-A portfolio project demonstrating Oracle SQL skills through relational data modeling, sales analysis, analytical functions, and data quality validation.
+Proyecto de portafolio que demuestra conocimientos de Oracle SQL mediante el modelado de datos relacionales, el análisis de ventas, el uso de funciones analíticas y la validación de la calidad de los datos.
 
-## Project Overview
+## Descripción del proyecto
 
-This project simulates a small sales database involving customers, orders, and order items. It demonstrates how Oracle SQL can be used to structure relational data, analyze sales performance, and identify potential data quality issues.
+Este proyecto simula una pequeña base de datos de ventas que incluye clientes, pedidos y detalles de pedidos. Demuestra cómo utilizar Oracle SQL para estructurar datos relacionales, analizar el rendimiento de ventas e identificar posibles problemas de calidad de datos.
 
-The dataset contains fictional records created for demonstration purposes.
+El conjunto de datos contiene registros ficticios creados exclusivamente con fines demostrativos.
 
-## Objectives
+## Objetivos
 
-- Design relational tables with primary keys, foreign keys, and check constraints.
-- Insert sample data into an Oracle database.
-- Analyze orders and sales by status and customer.
-- Apply Common Table Expressions (CTEs) and analytical functions.
-- Identify potential data quality issues and duplicate customer names.
-- Document the data model and database rules.
+- Diseñar tablas relacionales con claves primarias, claves foráneas y restricciones de validación.
+- Insertar datos de prueba en una base de datos Oracle.
+- Analizar pedidos y ventas por estado y por cliente.
+- Aplicar expresiones de tabla comunes (CTE) y funciones analíticas.
+- Identificar posibles problemas de calidad de datos y nombres de clientes duplicados.
+- Documentar el modelo de datos y las reglas de integridad.
 
-## Technologies
+## Tecnologías
 
-- **Database:** Oracle Database
-- **Language:** Oracle SQL
-- **Version Control:** Git and GitHub
+- **Base de datos:** Oracle Database 19c
+- **Lenguaje:** Oracle SQL
+- **Control de versiones:** Git y GitHub
 
-## Repository Structure
+## Estructura del repositorio
 
 ```text
 oracle-sql-analytics/
@@ -37,47 +37,47 @@ oracle-sql-analytics/
 └── README.md
 ```
 
-## SQL Features Demonstrated
+## Funcionalidades SQL demostradas
 
-| Feature | Application |
+| Funcionalidad | Aplicación |
 |---|---|
-| Relational modeling | Customers, orders, and order items |
-| Constraints | Primary keys, foreign keys, and check constraints |
-| Aggregations | `COUNT`, `SUM`, and `GROUP BY` |
-| Joins | Combining customer, order, and item data |
-| Null handling | `NVL` |
-| Common Table Expressions | Organizing multi-step queries with `WITH` |
-| Analytical functions | `DENSE_RANK` and `ROW_NUMBER` |
-| Data quality | Detecting orphan records, missing order details, and potential duplicate names |
+| Modelado relacional | Clientes, pedidos y detalles de pedidos |
+| Restricciones | Claves primarias, claves foráneas y restricciones CHECK |
+| Agregaciones | `COUNT`, `SUM` y `GROUP BY` |
+| Uniones | Integración de información de clientes, pedidos y detalles |
+| Manejo de valores nulos | `NVL` |
+| Expresiones de tabla comunes | Organización de consultas mediante `WITH` |
+| Funciones analíticas | `DENSE_RANK` y `ROW_NUMBER` |
+| Calidad de datos | Detección de registros huérfanos, pedidos sin detalles y posibles nombres duplicados |
 
-## Getting Started
+## Instalación y ejecución
 
-Execute the scripts in the following order using an Oracle SQL client connected to a suitable schema:
+Ejecuta los scripts en el siguiente orden utilizando un cliente SQL conectado a un esquema de Oracle con los permisos necesarios:
 
-1. `sql/01_create_tables.sql` — Create the tables and constraints.
-2. `sql/02_insert_sample_data.sql` — Insert the sample records.
-3. `sql/03_sales_analysis.sql` — Run the sales analysis queries.
-4. `sql/04_data_quality.sql` — Run the data quality checks.
+1. `sql/01_create_tables.sql` — Crea las tablas y sus restricciones.
+2. `sql/02_insert_sample_data.sql` — Inserta los registros de prueba.
+3. `sql/03_sales_analysis.sql` — Ejecuta las consultas de análisis de ventas.
+4. `sql/04_data_quality.sql` — Ejecuta las validaciones de calidad de datos.
 
-Review `docs/data_dictionary.md` for table definitions, column descriptions, and relationships.
+Consulta `docs/data_dictionary.md` para revisar las definiciones de las tablas, las descripciones de las columnas y las relaciones del modelo.
 
-**Note:** The scripts have been prepared for Oracle SQL. Successful execution must be validated in an Oracle Database environment.
+**Nota:** Los scripts están preparados para Oracle SQL. Su ejecución debe validarse en un entorno con Oracle Database.
 
-## Expected Results
+## Resultados esperados
 
-Using the supplied sample data, the completed-order sales total should be **5,000.00**.
+Con los datos de prueba incluidos, el total de ventas correspondiente a pedidos completados debe ser **5,000.00**.
 
-The data quality checks are designed to return no rows for several error conditions when the sample data is loaded correctly. The duplicate-name check may return no rows because the sample customers have different names.
+Las validaciones de calidad están diseñadas para no devolver registros en varias condiciones de error cuando los datos de prueba se cargan correctamente. La consulta de posibles nombres duplicados tampoco debería devolver registros, ya que los clientes de ejemplo tienen nombres diferentes.
 
-## Future Improvements
+## Mejoras futuras
 
-- Add monthly sales and customer performance reports.
-- Include date-based sales comparisons.
-- Expand data quality checks with additional business rules.
-- Add screenshots or query execution results from Oracle Database.
-- Integrate Python for data processing and visualization.
+- Incorporar reportes mensuales de ventas y rendimiento de clientes.
+- Agregar comparaciones de ventas por período.
+- Ampliar las validaciones de calidad con reglas de negocio adicionales.
+- Incluir capturas de pantalla o resultados de ejecución de consultas en Oracle Database.
+- Integrar Python para el procesamiento y la visualización de datos.
 
-## Author
+## Autor
 
 **Fernando Robles**
 
