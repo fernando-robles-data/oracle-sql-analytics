@@ -1,12 +1,12 @@
 
--- Project: Oracle SQL Analytics & Data Quality
--- Purpose: Analyze orders and completed sales.
--- Prerequisites:
+-- Proyecto: Analítica SQL en Oracle y Calidad de Datos
+-- Objetivo: Analizar los pedidos y las ventas completadas.
+-- Requisitos previos:
 --   01_create_tables.sql
 --   02_insert_sample_data.sql
 
 -- =====================================================
--- 1. ORDER SUMMARY BY STATUS
+-- 1. RESUMEN DE PEDIDOS POR ESTADO
 -- =====================================================
 
 SELECT
@@ -18,7 +18,7 @@ ORDER BY status;
 
 
 -- =====================================================
--- 2. COMPLETED SALES BY CUSTOMER
+-- 2. VENTAS COMPLETADAS POR CLIENTE
 -- =====================================================
 
 SELECT
@@ -39,7 +39,7 @@ ORDER BY total_sales DESC;
 
 
 -- =====================================================
--- 3. CUSTOMER SALES RANKING
+-- 3. CLASIFICACIÓN DE CLIENTES SEGÚN SUS VENTAS
 -- =====================================================
 
 WITH customer_sales AS (
@@ -69,7 +69,7 @@ ORDER BY sales_rank, customer_id;
 
 
 -- =====================================================
--- 4. LATEST ORDER FOR EACH CUSTOMER
+-- 4. ÚLTIMO PEDIDO DE CADA CLIENTE
 -- =====================================================
 
 WITH ranked_orders AS (
