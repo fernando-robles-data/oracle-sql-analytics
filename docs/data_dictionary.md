@@ -1,61 +1,61 @@
-# Data Dictionary
+# Diccionario de datos
 
-## Project Overview
+## Descripción del proyecto
 
-This document describes the database tables used in the Oracle SQL Analytics project. The data model represents a simple sales process involving customers, orders, and order items.
+Este documento describe las tablas utilizadas en el proyecto de analítica SQL en Oracle. El modelo de datos representa un proceso de ventas sencillo que incluye clientes, pedidos y detalles de pedidos.
 
-## 1. Table: `CUSTOMERS`
+## 1. Tabla: `CUSTOMERS`
 
-**Purpose:** Stores customer information.
+**Objetivo:** Almacena la información de los clientes.
 
-| Column | Data Type | Constraints | Description |
+| Columna | Tipo de dato | Restricciones | Descripción |
 |---|---|---|---|
-| `CUSTOMER_ID` | `NUMBER(10)` | Primary Key, Not Null | Unique customer identifier |
-| `CUSTOMER_NAME` | `VARCHAR2(100)` | Not Null | Customer's full name |
-| `CITY` | `VARCHAR2(60)` | Nullable | Customer's city |
-| `CREATED_AT` | `DATE` | Not Null, Default `SYSDATE` | Record creation date |
+| `CUSTOMER_ID` | `NUMBER(10)` | Clave primaria, no nulo | Identificador único del cliente |
+| `CUSTOMER_NAME` | `VARCHAR2(100)` | No nulo | Nombre completo del cliente |
+| `CITY` | `VARCHAR2(60)` | Admite valores nulos | Ciudad del cliente |
+| `CREATED_AT` | `DATE` | No nulo, valor predeterminado `SYSDATE` | Fecha de creación del registro |
 
-## 2. Table: `ORDERS`
+## 2. Tabla: `ORDERS`
 
-**Purpose:** Stores customer orders and their current status.
+**Objetivo:** Almacena los pedidos de los clientes y su estado actual.
 
-| Column | Data Type | Constraints | Description |
+| Columna | Tipo de dato | Restricciones | Descripción |
 |---|---|---|---|
-| `ORDER_ID` | `NUMBER(10)` | Primary Key, Not Null | Unique order identifier |
-| `CUSTOMER_ID` | `NUMBER(10)` | Foreign Key, Not Null | Customer who placed the order |
-| `ORDER_DATE` | `DATE` | Not Null | Date the order was placed |
-| `STATUS` | `VARCHAR2(20)` | Not Null, Check Constraint | Order status: `COMPLETED`, `PENDING`, or `CANCELLED` |
+| `ORDER_ID` | `NUMBER(10)` | Clave primaria, no nulo | Identificador único del pedido |
+| `CUSTOMER_ID` | `NUMBER(10)` | Clave foránea, no nulo | Cliente que realizó el pedido |
+| `ORDER_DATE` | `DATE` | No nulo | Fecha en que se realizó el pedido |
+| `STATUS` | `VARCHAR2(20)` | No nulo, restricción CHECK | Estado del pedido: `COMPLETED`, `PENDING` o `CANCELLED` |
 
-## 3. Table: `ORDER_ITEMS`
+## 3. Tabla: `ORDER_ITEMS`
 
-**Purpose:** Stores the products and quantities associated with each order.
+**Objetivo:** Almacena los productos y las cantidades asociadas a cada pedido.
 
-| Column | Data Type | Constraints | Description |
+| Columna | Tipo de dato | Restricciones | Descripción |
 |---|---|---|---|
-| `ITEM_ID` | `NUMBER(10)` | Primary Key, Not Null | Unique order item identifier |
-| `ORDER_ID` | `NUMBER(10)` | Foreign Key, Not Null | Associated order |
-| `PRODUCT_NAME` | `VARCHAR2(100)` | Not Null | Product name |
-| `QUANTITY` | `NUMBER(10)` | Not Null, Greater Than 0 | Quantity of products |
-| `UNIT_PRICE` | `NUMBER(12,2)` | Not Null, Greater Than or Equal to 0 | Price per unit |
+| `ITEM_ID` | `NUMBER(10)` | Clave primaria, no nulo | Identificador único del detalle del pedido |
+| `ORDER_ID` | `NUMBER(10)` | Clave foránea, no nulo | Pedido al que pertenece el detalle |
+| `PRODUCT_NAME` | `VARCHAR2(100)` | No nulo | Nombre del producto |
+| `QUANTITY` | `NUMBER(10)` | No nulo, mayor que 0 | Cantidad de productos |
+| `UNIT_PRICE` | `NUMBER(12,2)` | No nulo, mayor o igual que 0 | Precio por unidad |
 
-## Relationships
+## Relaciones
 
-- One customer can have multiple orders.
-- Each order belongs to one customer.
-- One order can contain multiple order items.
-- Each order item belongs to one order.
+- Un cliente puede tener varios pedidos.
+- Cada pedido pertenece a un único cliente.
+- Un pedido puede contener varios detalles.
+- Cada detalle pertenece a un único pedido.
 
-## Data Integrity Rules
+## Reglas de integridad de datos
 
-- Primary keys uniquely identify records.
-- Foreign keys enforce relationships between customers, orders, and order items.
-- Order status must be `COMPLETED`, `PENDING`, or `CANCELLED`.
-- Order item quantity must be greater than zero.
-- Unit price cannot be negative.
+- Las claves primarias identifican de forma única cada registro.
+- Las claves foráneas garantizan las relaciones entre clientes, pedidos y detalles de pedidos.
+- El estado del pedido debe ser `COMPLETED`, `PENDING` o `CANCELLED`.
+- La cantidad de cada detalle debe ser mayor que cero.
+- El precio unitario no puede ser negativo.
 
-## Related SQL Scripts
+## Scripts SQL relacionados
 
-1. `sql/01_create_tables.sql` — Creates the database tables and constraints.
-2. `sql/02_insert_sample_data.sql` — Inserts fictional sample data.
-3. `sql/03_sales_analysis.sql` — Runs sales analysis queries.
-4. `sql/04_data_quality.sql` — Checks for potential data quality issues.
+1. `sql/01_create_tables.sql` — Crea las tablas y sus restricciones.
+2. `sql/02_insert_sample_data.sql` — Inserta datos ficticios de prueba.
+3. `sql/03_sales_analysis.sql` — Ejecuta las consultas de análisis de ventas.
+4. `sql/04_data_quality.sql` — Realiza validaciones para identificar posibles problemas de calidad de datos.

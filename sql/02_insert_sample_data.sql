@@ -1,9 +1,9 @@
 
--- Project: Oracle SQL Analytics & Data Quality
--- Purpose: Load fictional customers, orders and order items.
--- Prerequisite: Run 01_create_tables.sql first.
+-- Proyecto: Analítica SQL en Oracle y Calidad de Datos
+-- Objetivo: Cargar clientes, pedidos y detalles de pedidos ficticios.
+-- Requisito previo: Ejecutar primero 01_create_tables.sql.
 
--- CUSTOMERS
+-- CLIENTES
 INSERT INTO customers
     (customer_id, customer_name, city, created_at)
 VALUES
@@ -30,7 +30,7 @@ VALUES
     (5, 'Sofia Ramos', 'Trujillo', DATE '2026-03-05');
 
 
--- ORDERS
+-- PEDIDOS
 INSERT INTO orders
     (order_id, customer_id, order_date, status)
 VALUES
@@ -72,7 +72,7 @@ VALUES
     (1008, 3, DATE '2026-04-12', 'PENDING');
 
 
--- ORDER ITEMS
+-- DETALLES DE PEDIDOS
 INSERT INTO order_items
     (item_id, order_id, product_name, quantity, unit_price)
 VALUES
