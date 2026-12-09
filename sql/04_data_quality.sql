@@ -1,12 +1,12 @@
 
--- Project: Oracle SQL Analytics & Data Quality
--- Purpose: Identify potential data quality issues.
--- Prerequisites:
+-- Proyecto: Analítica SQL en Oracle y Calidad de Datos
+-- Objetivo: Identificar posibles problemas de calidad de datos.
+-- Requisitos previos:
 --   01_create_tables.sql
 --   02_insert_sample_data.sql
 
 -- =====================================================
--- 1. CUSTOMERS WITH MISSING REQUIRED INFORMATION
+-- 1. CLIENTES SIN INFORMACIÓN OBLIGATORIA
 -- =====================================================
 
 SELECT
@@ -18,7 +18,7 @@ WHERE customer_name IS NULL;
 
 
 -- =====================================================
--- 2. ORDERS WITHOUT A VALID CUSTOMER
+-- 2. PEDIDOS SIN UN CLIENTE VÁLIDO
 -- =====================================================
 
 SELECT
@@ -35,7 +35,7 @@ WHERE NOT EXISTS (
 
 
 -- =====================================================
--- 3. INVALID ORDER ITEM VALUES
+-- 3. VALORES INVÁLIDOS EN LOS DETALLES DE PEDIDOS
 -- =====================================================
 
 SELECT
@@ -52,7 +52,7 @@ WHERE quantity <= 0
 
 
 -- =====================================================
--- 4. ORDERS WITHOUT DETAIL LINES
+-- 4. PEDIDOS SIN LÍNEAS DE DETALLE
 -- =====================================================
 
 SELECT
@@ -69,7 +69,7 @@ WHERE NOT EXISTS (
 
 
 -- =====================================================
--- 5. POTENTIAL DUPLICATE CUSTOMER NAMES
+-- 5. POSIBLES NOMBRES DE CLIENTES DUPLICADOS
 -- =====================================================
 
 SELECT
